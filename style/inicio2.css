@@ -1,0 +1,452 @@
+/* ==========================================================
+   1. IDENTIDAD VISUAL
+   Modificar únicamente estas variables para cambiar todo el sitio.
+   ========================================================== */
+:root {
+  /* Paleta cromática (idéntica a la sección "Paleta cromática" del index) */
+  --paleta-azul: #009EE2;
+  --paleta-violeta: #941B80;
+  --paleta-magenta: #E5007E;
+  --paleta-naranja: #F29100;
+
+  /* Efectos de interacción y legibilidad */
+  --sombra-texto: 0 1px 3px rgba(0,0,0,.9), 0 0 14px rgba(0,0,0,.65);
+
+  /* Resplandor de caja: cada esquina proyecta un color de la paleta */
+  --brillo-suave:
+    -3px -3px 12px rgba(0,158,226,.45),
+     3px -3px 12px rgba(148,27,128,.45),
+    -3px  3px 12px rgba(229,0,126,.45),
+     3px  3px 12px rgba(242,145,0,.45);
+  --brillo-fuerte:
+    -4px -4px 20px rgba(0,158,226,.9),
+     4px -4px 20px rgba(148,27,128,.9),
+    -4px  4px 20px rgba(229,0,126,.9),
+     4px  4px 20px rgba(242,145,0,.9);
+
+  /* Resplandor de texto (no admite gradientes: se combinan dos colores) */
+  --brillo-texto: 0 0 8px rgba(0,158,226,.8), 0 0 16px rgba(229,0,126,.45);
+  --brillo-texto-fuerte: 0 0 12px rgba(0,158,226,1), 0 0 24px rgba(229,0,126,.8), 0 0 34px rgba(242,145,0,.5);
+}
+
+/* ==========================================================
+   2. ESTRUCTURA GENERAL
+   ========================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+
+body {
+  margin: 0;
+  font-family: var(--fuente);
+  font-weight: 300;
+  color: var(--color-oscuro);
+}
+
+.contenedor { max-width: 1100px; margin: 0 auto;
+margin-bottom: 5%;
+padding: 1%;
+}
+
+/* UNIVERSO */
+#universo .contenedor{
+  display: flex;
+  gap: 3rem;
+  align-items: center;
+}
+
+/* Estilo para todos los estados del enlace */
+a:link,
+a:visited,
+a:hover,
+a:active {
+    color:hsl(0, 0%, 87%); /* Color rojo constante */
+    text-decoration: none; /* Opcional: quitar subrayado */
+}
+.btn{
+    display: inline-block;   /* permite margen vertical y padding efectivo */
+    background-color: #171718;
+    color: #d0d1d4;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    width: auto;
+    font-family: var(--font-body);
+    font-size: 1.6rem;
+    line-height: 1.2;
+    margin: 1rem 0rem;
+    padding: 1rem 4rem 1rem 4rem;
+    border-radius: 20px;
+    border: 1px solid transparent; 
+    outline: none;
+}
+
+.btn:hover{
+    background-color: #313131;
+    color: var(--color-text-muted);
+}
+
+
+/* IDENTIDAD */
+#identidad .contenedor{
+  display: flex;
+  gap: 3rem;
+}
+.imagenes{
+  display: flex;
+    justify-content: space-between;
+
+}
+
+/*TRABAJOS*/
+.miniatura-trabajo{
+  position: relative;
+  isolation: isolate;          /* crea un contexto de apilamiento propio */
+  overflow: hidden;            /* recorta la imagen cuando se amplía */
+  width: 45%;
+  height: auto;
+  padding: 5rem;
+  text-align: center;
+  cursor: pointer;
+  border-radius: 12px;
+  box-shadow: var(--brillo-suave);
+  transition: box-shadow .35s ease;
+}
+/* La imagen vive en un pseudoelemento para poder ampliarla sin ampliar el texto */
+.miniatura-trabajo::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--imagen);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  transition: transform .6s cubic-bezier(.2,.7,.2,1);
+}
+.miniatura-trabajo:hover::before,
+.miniatura-trabajo:focus-visible::before{ transform: scale(1.12); }
+.miniatura-trabajo:hover,
+.miniatura-trabajo:focus-visible{ box-shadow: var(--brillo-fuerte); outline: none; }
+
+#dispositivo{ --imagen: url(../img/inicio/trabajos/flores.jpg); }
+#instalacion{ --imagen: url(../img/inicio/trabajos/instalacion.jpg); }
+
+/* MULTISENSORIALIDAD */
+.grupo{
+  display: flex;
+  gap: 5rem;
+  flex-wrap: wrap;
+}
+.card {
+text-align: center;
+ width: 300px;
+ height: 254px;
+ border-radius: 30px;
+ background: #212121;
+ box-shadow: 15px 15px 30px rgb(25, 25, 25),
+             -15px -15px 30px rgb(60, 60, 60);
+  align-content: center;
+}
+
+#sonido{
+  background-image: url(../img/inicio/universo/sonido.jpg);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+#gusto{
+  background-image: url(../img/inicio/universo/gusto.jpg);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+#tacto{
+  background-image: url(../img/inicio/universo/tacto.jpg);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+#olor{
+  background-image: url(../img/inicio/universo/olor.jpg);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+#vista{
+  background-image: url(../img/inicio/universo/visual.jpg);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.integrante{
+  /* width: 300px; */
+  height:auto;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  /* border-radius: 6%; */
+  padding: 1.5rem;
+}
+
+.integrante .texto{
+  align-content: center;
+text-align: center;
+}
+
+.skog{
+  background-image: url(../img/inicio/integrantes/skog.png);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;}
+
+  .sahra{
+  background-image: url(../img/inicio/integrantes/sahra.png);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;}
+
+  .nivis{
+  background-image: url(../img/inicio/integrantes/nivis.png);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;}
+
+  .jangal{
+  background-image: url(../img/inicio/integrantes/jangal.png);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;}
+
+.integrante .imagen{
+  margin-bottom: 1rem;
+  width: 90%;
+  height: 360px;
+  overflow: hidden; /* Corta lo que sobra */
+}
+.integrante img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Recorta para llenar el espacio sin deformar */
+  display: block;    /* Elimina espacios extra debajo de la imagen */
+}
+
+/* Con imágenes de 380 px se necesitan columnas más anchas y un contenedor mayor */
+#equipo .contenedor{ max-width: 1300px; }
+#equipo .rejilla{ grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+@media (max-width: 480px){
+  #equipo .rejilla{ grid-template-columns: 1fr; }
+}
+
+
+/* ==========================================================
+   5. COMPONENTES REUTILIZABLES
+   ========================================================== */
+
+.rejilla {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 3rem;
+}
+.rejilla.ancha { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+
+.etiquetas { 
+  display: flex;
+   flex-wrap: wrap; 
+   gap: .5rem; 
+   padding: 0;
+  list-style: none; 
+  margin: 1rem 0 0;
+}
+.etiquetas li { padding: .2rem .8rem; border: 1px solid var(--color-primario); font-size: .8rem;}
+
+.paleta { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0; padding: 0; list-style: none; }
+.muestra {
+  background: var(--c);            /* el color llega por la variable --c */
+  color: #fff;
+  padding: .55rem 1.1rem;
+  border-radius: 999px;            /* bordes totalmente redondeados */
+  font-size: .8rem; font-weight: 700; letter-spacing: .02em;
+  transition: transform .2s;
+}
+.muestra.claro { color: var(--color-oscuro); }
+
+/* ACTIVACIONES */
+#activaciones{
+  padding: 0;
+    --color: hsl(0, 0%, 87%);
+  --animation: 2s ease-in-out infinite;
+}
+#activaciones .contenedor{
+  position: relative;      /* crea el lienzo de referencia */
+  height: 15rem;           /* altura explícita: los porcentajes ahora tienen sobre qué calcularse */
+  margin-bottom: 0%;
+  
+}
+
+
+.fondo-gradiante{
+  padding: 6rem 5rem;
+  width: 100vw;
+  height: auto;
+  display: block;
+  background-image: url(../img/inicio/universo/fondo.jpg);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+.activacion{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: absolute;     /* se ubica respecto del contenedor posicionado más cercano */
+  inset: 0;                /* atajo de top, right, bottom y left: 0 */
+  right: var(--x);         /* distancia desde el borde izquierdo de .escena */
+  top:  var(--y);         /* distancia desde el borde superior de .escena */
+}
+/* From Uiverse.io by Li-Deheng */ 
+.circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border: solid 2px var(--color);
+  border-radius: 50%;
+  margin: 0 10px;
+  background-color: var(--color);
+  animation: circle-keys var(--animation);
+}
+
+/* --- Interacción de los puntos de activación ---------------------------
+   La caja .activacion es muy grande (inset: 0 + right/top) y las cajas se
+   superponen: sin esta regla, la última cubre a las demás y recibe todos
+   los clics. Solo el círculo fijo (.punto) debe ser sensible al puntero. */
+.activacion { pointer-events: none; }
+.activacion .punto { pointer-events: auto; cursor: pointer; }
+
+/* Círculo fijo: no se anima ni cambia de tamaño, por lo que el hover es estable.
+   Los márgenes negativos compensan su tamaño para no desplazar el punto. */
+.punto {
+  --tam: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: var(--tam);
+  height: var(--tam);
+  margin: calc((20px - var(--tam)) / 2) 0;   /* el punto de 20px conserva su posición */
+}
+
+/* Hover sobre el círculo fijo: el punto central queda estático */
+.punto:hover .circle,
+.punto:hover .outline {
+  animation: none;
+}
+.punto:hover .circle { background-color: cadetblue; }
+.punto:hover { border-color: cadetblue; }
+
+@keyframes circle-keys {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.5);
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes outline-keys {
+  0% {
+    transform: scale(0);
+    outline: solid 20px var(--color);
+    outline-offset: 0;
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+    outline: solid 0 transparent;
+    outline-offset: 20px;
+    opacity: 0;
+  }
+}
+
+footer{
+  background-color: #171718;
+  text-align: center;
+  color: #d0d1d4;
+}
+
+footer ul {
+  display: flex;
+  list-style-type: none; /* Elimina los bullets */
+  gap:3rem;
+  justify-content: center;
+}
+
+/* ==========================================================
+   6. LEGIBILIDAD Y SEÑALES DE INTERACCIÓN
+   ========================================================== */
+
+/* 6.1 Sombra en todo texto superpuesto a una imagen */
+.miniatura-trabajo h2,
+.card h2,
+.card p,
+.activacion h2,
+.integrante .font-integrantes h3,
+.integrante .font-integrantes p,
+.integrante .font-integrantes a{
+  text-shadow: var(--sombra-texto);
+}
+
+/* 6.2 Brillo en los elementos clicables del cuerpo (el header queda excluido) */
+
+/* Botones y enlaces del contenido y del pie */
+main .btn,
+main a:not(.header__link),
+footer a{
+  text-shadow: var(--brillo-texto);
+  transition: text-shadow .25s ease, box-shadow .25s ease, background-color .2s ease;
+}
+main .btn{ box-shadow: var(--brillo-suave); }
+main .btn:hover,
+main .btn:focus-visible{ box-shadow: var(--brillo-fuerte); }
+main a:not(.btn):hover,
+footer a:hover{ text-shadow: var(--brillo-texto-fuerte); }
+
+/* Enlaces sobre imagen: se combinan la sombra de lectura y el brillo */
+.integrante .font-integrantes a{
+  text-shadow: var(--sombra-texto), var(--brillo-texto);
+}
+
+/* Tarjetas de sentido que abren un modal */
+.card[data-proyecto]{
+  box-shadow: 15px 15px 30px rgb(25,25,25),
+              -15px -15px 30px rgb(60,60,60),
+              var(--brillo-suave);
+  transition: box-shadow .3s ease, transform .3s ease;
+}
+.card[data-proyecto]:hover,
+.card[data-proyecto]:focus-visible{
+  transform: translateY(-3px);
+  box-shadow: 15px 15px 30px rgb(25,25,25),
+              -15px -15px 30px rgb(60,60,60),
+              var(--brillo-fuerte);
+}
+
+/* Puntos de activación */
+.activacion .circle{ box-shadow: var(--brillo-suave); }
+.punto:hover .circle{ box-shadow: var(--brillo-fuerte); }
+f
