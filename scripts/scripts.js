@@ -69,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!form || !inputEl || !errorMsg) return;
 
   const PALABRA_SECRETA = "ekexis"; 
-  const DESTINO = "ekexis.html";
+  const DESTINO = "evento.html";
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();

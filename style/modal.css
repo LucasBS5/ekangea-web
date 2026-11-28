@@ -1,0 +1,256 @@
+/* =========================================================
+   MODAL DE TRABAJOS (basado en el patrón de NOVA)
+   Las variables permiten ajustar la paleta desde un único lugar.
+   ========================================================= */
+
+:root {
+    --modal-acento: #7a6a70;
+    --modal-fondo: #191a1d;
+    --modal-texto: #e5e7eb;
+    --modal-texto-suave: #a1a1aa;
+}
+
+
+/* ---------- Capa del modal ---------- */
+
+.proyecto-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    background: rgba(3, 5, 12, .88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    opacity: 0;
+    transition: opacity .3s ease;
+}
+
+.proyecto-modal.activo {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-ventana {
+    position: relative;
+    width: min(1000px, 100%);
+    max-height: 92vh;
+    overflow-y: auto;
+    color: var(--modal-texto);
+    background: var(--modal-fondo);
+    border-radius: 24px;
+    box-shadow: 0 25px 100px rgba(0, 0, 0, .7);
+    transform: translateY(20px) scale(.98);
+    transition: transform .3s ease;
+}
+
+.proyecto-modal.activo .modal-ventana {
+    transform: translateY(0) scale(1);
+}
+
+.modal-ventana::-webkit-scrollbar { width: 7px; }
+.modal-ventana::-webkit-scrollbar-track { background: transparent; }
+.modal-ventana::-webkit-scrollbar-thumb {
+    background: var(--modal-borde);
+    border-radius: 20px;
+}
+
+/* ---------- Encabezado fijo ---------- */
+
+.modal-encabezado {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 24px;
+    background: rgba(16, 16, 17, 0.92);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255, 255, 255, .06);
+}
+
+.modal-encabezado-titulo {
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--modal-acento);
+}
+
+.modal-cerrar {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    line-height: 1;
+    color: #fff;
+    background: rgba(255, 255, 255, .05);
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.modal-cerrar:hover,
+.modal-cerrar:focus-visible {
+    background: rgba(72, 5, 101, 0.2);
+    border-color: var(--modal-acento);
+    transform: rotate(90deg);
+}
+
+/* ---------- Contenido ---------- */
+
+.modal-contenido { padding: 40px; }
+
+.modal-etiqueta {
+    display: inline-block;
+    margin-bottom: 15px;
+    font-size: .73rem;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--modal-acento);
+}
+
+.modal-contenido h2 {
+    margin-bottom: 16px;
+    font-size: 2.4rem;
+    line-height: 1.15;
+}
+
+.modal-intro {
+    max-width: 820px;
+    margin-bottom: 35px;
+    font-size: 1rem;
+    line-height: 1.75;
+    color: #c4c4cc;
+}
+
+.modal-seccion { margin-top: 45px; }
+
+
+/* ---------- Galería interna ---------- */
+
+.modal-galeria {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.modal-galeria.tres { grid-template-columns: repeat(3, 1fr); }
+
+.modal-imagen {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    background: #111a33;
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 13px;
+    cursor: zoom-in;
+    transition: .3s;
+}
+
+.modal-imagen:hover {
+    transform: scale(1.015);
+    border-color: var(--modal-acento);
+}
+
+.modal-enlace {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 12px 24px;
+    font-weight: 700;
+    text-decoration: none;
+    color: #fff;
+    background: var(--modal-borde);
+    border-radius: 999px;
+    transition: .3s;
+}
+
+.modal-enlace:hover { background: var(--modal-acento); color: #0b1226; }
+
+/* ---------- Lightbox (imagen ampliada) ---------- */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    background: rgba(0, 0, 0, .93);
+    opacity: 0;
+    transition: opacity .25s;
+}
+
+.lightbox.activo { display: flex; opacity: 1; }
+
+.lightbox img {
+    max-width: 95vw;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.lightbox-cerrar {
+    position: absolute;
+    top: 22px;
+    right: 25px;
+    width: 42px;
+    height: 42px;
+    font-size: 1.5rem;
+    color: #fff;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* ---------- Adaptación a pantallas pequeñas ---------- */
+
+@media (max-width: 650px) {
+    .modal-galeria,
+    .modal-galeria.tres { grid-template-columns: 1fr; }
+
+    .modal-contenido { padding: 28px 20px; }
+    .modal-contenido h2 { font-size: 1.9rem; }
+    .proyecto-modal { padding: 8px; }
+    .modal-ventana { max-height: 96vh; border-radius: 18px; }
+}
+
+/* ---------- Puntos de activación clicables ---------- */
+
+/* El foco por teclado se muestra sobre el punto, no sobre la caja completa */
+.activacion[data-proyecto]:focus-visible { outline: none; }
+
+.activacion[data-proyecto]:focus-visible .punto {
+    box-shadow: 0 0 0 4px var(--modal-acento);
+}
+
+/* ---------- Tarjeta de sentido clicable ---------- */
+
+.card[data-proyecto] { cursor: pointer; }
+
+.card[data-proyecto]:focus-visible {
+    outline: 2px solid var(--modal-acento);
+    outline-offset: 4px;
+}
+
+.modal-seccion audio {
+    width: 100%;
+    margin-top: 6px;
+}
+
+/* ---------- Refuerzo: garantizar que los puntos reciban clics ---------- */
+
+.card[data-proyecto] {
+    pointer-events: auto;
+    z-index: 5;
+}

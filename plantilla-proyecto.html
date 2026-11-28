@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- COMPLETAR: título que aparece en la pestaña del navegador -->
+<title>[Nombre del proyecto]</title>
+<meta name="description" content="[Descripción breve del proyecto, máximo 160 caracteres]">
+
+<!-- Tipografía: puede reemplazarse por cualquier familia de Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================
+   1. IDENTIDAD VISUAL
+   Modificar únicamente estas variables para cambiar todo el sitio.
+   ========================================================== */
+:root {
+  --color-primario:   #25479D;  /* color dominante (portada, títulos) */
+  --color-secundario: #6935AD;  /* color de apoyo */
+  --color-acento:     #94BB63;  /* señal: enlaces, botón, detalles */
+  --color-oscuro:     #343637;  /* texto principal */
+  --color-claro:      #D6D8D4;  /* fondos alternados */
+  --color-fondo:      #FFFFFF;  /* fondo general */
+  --fuente:           "Roboto Mono", monospace;
+  --ancho-texto:      68ch;     /* ancho máximo de lectura */
+}
+
+/* ==========================================================
+   2. ESTRUCTURA GENERAL
+   ========================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+body {
+  margin: 0;
+  font-family: var(--fuente);
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--color-oscuro);
+  background: var(--color-fondo);
+}
+img, video, iframe { max-width: 100%; display: block; }
+a { color: var(--color-primario); }
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 3px;
+}
+h1, h2, h3 { line-height: 1.15; font-weight: 700; margin: 0 0 1rem; }
+h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); color: var(--color-primario); }
+h3 { font-size: 1.1rem; }
+p  { max-width: var(--ancho-texto); margin: 0 0 1rem; }
+
+section { padding: clamp(3rem, 8vw, 6rem) clamp(1.25rem, 6vw, 5rem); }
+section:nth-of-type(even) { background: color-mix(in srgb, var(--color-claro) 45%, white); }
+.contenedor { max-width: 1100px; margin: 0 auto; }
+
+/* ==========================================================
+   3. NAVEGACIÓN
+   ========================================================== */
+.menu {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; flex-wrap: wrap; gap: .25rem 1.25rem;
+  padding: .8rem clamp(1.25rem, 6vw, 5rem);
+  background: var(--color-fondo);
+  border-bottom: 2px solid var(--color-primario);
+  font-size: .85rem;
+}
+.menu strong { margin-right: auto; color: var(--color-primario); }
+.menu a { text-decoration: none; color: var(--color-oscuro); }
+.menu a:hover { color: var(--color-secundario); text-decoration: underline; }
+
+/* ==========================================================
+   4. PORTADA (inspirada en la pantalla de inicio de “Edulcanitos”)
+   ========================================================== */
+.portada {
+  min-height: 90vh;
+  display: grid; align-content: center; gap: 1rem;
+  background: var(--color-primario);
+  color: #fff;
+  position: relative; overflow: hidden;
+}
+.portada h1 {
+  font-size: clamp(2.4rem, 9vw, 6.5rem);
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+.portada p { font-size: 1.05rem; }
+.portada .lema { color: var(--color-acento); font-weight: 700; }
+.boton {
+  justify-self: start;
+  padding: .8rem 1.6rem;
+  background: var(--color-acento);
+  color: var(--color-oscuro);
+  font: inherit; font-weight: 700;
+  text-decoration: none; border: 0; cursor: pointer;
+}
+.boton:hover { background: #fff; }
+
+/* Círculo que pulsa: único movimiento no solicitado de la página.
+   Representa el “pulso” del proyecto; puede eliminarse sin afectar nada. */
+.pulso {
+  position: absolute; right: -8vw; bottom: -8vw;
+  width: 40vw; height: 40vw; border-radius: 50%;
+  background: radial-gradient(circle, var(--color-secundario), transparent 70%);
+  animation: latir 4s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes latir { 50% { transform: scale(1.18); opacity: .6; } }
+@media (prefers-reduced-motion: reduce) {
+  .pulso { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ==========================================================
+   5. COMPONENTES REUTILIZABLES
+   ========================================================== */
+/* Espacio reservado para imágenes o videos: reemplazar por la etiqueta real */
+.espacio-medio {
+  display: grid; place-items: center; text-align: center;
+  min-height: 220px; padding: 1rem;
+  border: 2px dashed var(--color-secundario);
+  color: var(--color-secundario); font-size: .85rem;
+  background: rgba(105, 53, 173, .05);
+}
+.espacio-medio.vertical { aspect-ratio: 3 / 4; min-height: 0; }
+.espacio-medio.video    { aspect-ratio: 16 / 9; min-height: 0; }
+
+figure { margin: 0; }
+figcaption { font-size: .8rem; margin-top: .5rem; font-style: italic; }
+
+.rejilla {
+  display: grid; gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+.rejilla.ancha { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+
+.etiquetas { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none; margin: 1rem 0 0; }
+.etiquetas li { padding: .2rem .8rem; border: 1px solid var(--color-primario); font-size: .8rem; }
+
+/* Bloque de sentidos: separador lateral en lugar de tarjetas */
+.sentido { border-left: 4px solid var(--color-acento); padding-left: 1rem; }
+.sentido h3 { color: var(--color-secundario); }
+
+/* Muestras de color */
+.paleta { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0; }
+.muestra { width: 120px; font-size: .75rem; }
+.muestra span { display: block; height: 70px; margin-bottom: .4rem; border: 1px solid rgba(0,0,0,.2); }
+
+/* Integrantes */
+.integrante h3 { margin: .6rem 0 0; }
+.integrante p { margin: 0; font-size: .85rem; }
+
+footer {
+  padding: 2rem clamp(1.25rem, 6vw, 5rem);
+  background: var(--color-oscuro); color: #fff; font-size: .85rem;
+}
+footer a { color: var(--color-acento); }
+</style>
+</head>
+
+<body id="inicio">
+
+<!-- ==========================================================
+     NAVEGACIÓN
+     Cada enlace apunta al id de una sección. Eliminar el enlace
+     y la sección correspondiente si no se utiliza.
+     ========================================================== -->
+<nav class="menu" aria-label="Principal">
+  <strong>[Nombre]</strong>
+  <a href="#concepto">Concepto</a>
+  <a href="#experiencia">Experiencia</a>
+  <a href="#identidad">Identidad visual</a>
+  <a href="#transmedia">Transmedia</a>
+  <a href="#dispositivo">Dispositivo</a>
+  <a href="#sonido">Sonido</a>
+  <a href="#archivo">Archivo</a>
+  <a href="#instalacion">Instalación</a>
+  <a href="#equipo">Equipo</a>
+  <a href="#contacto">Contacto</a>
+</nav>
+
+<!-- ==========================================================
+     PORTADA
+     ========================================================== -->
+<header class="portada">
+  <div class="contenedor">
+    <p class="lema">[Tres palabras clave del proyecto, separadas por espacios]</p>
+    <!-- COMPLETAR: título del proyecto -->
+    <h1>[Título del proyecto]</h1>
+    <!-- COMPLETAR: presentación de la materia y del grupo -->
+    <p>[Presentación de taller / materia · Año]<br>Grupo “[Nombre del grupo]”</p>
+    <a class="boton" href="#concepto">Comenzar</a>
+  </div>
+  <div class="pulso" aria-hidden="true"></div>
+</header>
+
+<main>
+
+<!-- ==========================================================
+     CONCEPTO
+     Explicar de qué trata el proyecto y su universo.
+     ========================================================== -->
+<section id="concepto">
+  <div class="contenedor">
+    <h2>[Título del concepto: una idea en una frase]</h2>
+    <p>[Primer párrafo: describir el universo o la premisa del proyecto en tres o cuatro oraciones.]</p>
+    <p>[Segundo párrafo: describir los principios, valores o preguntas que organizan el proyecto.]</p>
+
+    <!-- COMPLETAR: conceptos clave, uno por elemento -->
+    <ul class="etiquetas">
+      <li>[Concepto 1]</li>
+      <li>[Concepto 2]</li>
+      <li>[Concepto 3]</li>
+      <li>[Concepto 4]</li>
+    </ul>
+
+    <h3 style="margin-top:2.5rem">Principios operativos</h3>
+    <p>[Enumerar entre dos y cuatro principios que guían el diseño: qué materia, tecnología o método sostiene la propuesta.]</p>
+
+    <figure>
+      <!-- Reemplazar por: <img src="img/moodboard.jpg" alt="Descripción de la imagen"> -->
+      <div class="espacio-medio">Imagen: moodboard o ensayo material</div>
+      <figcaption>[Pie de imagen: qué muestra y qué proceso documenta]</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ==========================================================
+     EXPERIENCIA (cinco sentidos, percepción o etapas)
+     Se puede duplicar o eliminar bloques de “.sentido”.
+     ========================================================== -->
+<section id="experiencia">
+  <div class="contenedor">
+    <h2>[Título: cómo se percibe el proyecto]</h2>
+    <p>[Introducción breve: qué experiencia se propone al visitante.]</p>
+
+    <div class="rejilla">
+      <article class="sentido">
+        <div class="espacio-medio vertical">Imagen: gusto</div>
+        <h3>Gusto</h3>
+        <p>[Descripción de la sensación.]</p>
+      </article>
+      <article class="sentido">
+        <div class="espacio-medio vertical">Imagen: olfato</div>
+        <h3>Olor</h3>
+        <p>[Descripción de la sensación.]</p>
+      </article>
+      <article class="sentido">
+        <div class="espacio-medio vertical">Imagen: tacto</div>
+        <h3>Tacto</h3>
+        <p>[Descripción de la sensación.]</p>
+      </article>
+      <article class="sentido">
+        <div class="espacio-medio vertical">Imagen: vista</div>
+        <h3>Vista</h3>
+        <p>[Descripción de la sensación.]</p>
+      </article>
+      <article class="sentido">
+        <div class="espacio-medio vertical">Imagen: oído</div>
+        <h3>Sonido</h3>
+        <p>[Descripción de la sensación.]</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     IDENTIDAD VISUAL
+     Los colores deben coincidir con las variables de :root (arriba).
+     ========================================================== -->
+<section id="identidad">
+  <div class="contenedor">
+    <h2>Identidad visual</h2>
+
+    <h3>Isotipo y logotipo</h3>
+    <div class="espacio-medio" style="max-width:420px">Imagen: logotipo</div>
+    <p style="margin-top:1rem">[Describir el sistema de marca: forma, símbolo y criterio de diseño.]</p>
+
+    <h3 style="margin-top:2rem">Paleta cromática</h3>
+    <div class="paleta">
+      <div class="muestra"><span style="background:#25479D"></span>#25479D<br>[Nombre]</div>
+      <div class="muestra"><span style="background:#6935AD"></span>#6935AD<br>[Nombre]</div>
+      <div class="muestra"><span style="background:#94BB63"></span>#94BB63<br>[Nombre]</div>
+      <div class="muestra"><span style="background:#343637"></span>#343637<br>[Nombre]</div>
+      <div class="muestra"><span style="background:#D6D8D4"></span>#D6D8D4<br>[Nombre]</div>
+    </div>
+    <p>[Justificar la paleta: qué representa cada color.]</p>
+
+    <h3 style="margin-top:2rem">Tipografía</h3>
+    <p>[Nombre de la familia tipográfica y fundamento de su elección: legibilidad, carácter, relación con el concepto.]</p>
+  </div>
+</section>
+
+<!-- ==========================================================
+     TRANSMEDIA (afiches, flyers, redes, piezas gráficas)
+     ========================================================== -->
+<section id="transmedia">
+  <div class="contenedor">
+    <h2>[Título: piezas y soportes]</h2>
+    <p>[Explicar en qué soportes físicos y digitales se desplegó el proyecto y cómo se conectan entre sí.]</p>
+
+    <div class="rejilla">
+      <figure><div class="espacio-medio vertical">Imagen: afiche</div><figcaption>[Descripción de la pieza]</figcaption></figure>
+      <figure><div class="espacio-medio vertical">Imagen: flyer</div><figcaption>[Descripción de la pieza]</figcaption></figure>
+      <figure><div class="espacio-medio vertical">Imagen: postal o sticker</div><figcaption>[Descripción de la pieza]</figcaption></figure>
+    </div>
+
+    <h3 style="margin-top:2.5rem">Video</h3>
+    <!-- Reemplazar por: <video controls src="video/reel.mp4"></video>
+         o por un iframe de YouTube / Vimeo -->
+    <div class="espacio-medio video">Video: reel o animación del logotipo</div>
+
+    <h3 style="margin-top:2.5rem">Blogs y redes</h3>
+    <p>
+      <a href="[URL]">[Nombre del blog o red]</a><br>
+      <a href="[URL]">[Nombre del blog o red]</a>
+    </p>
+  </div>
+</section>
+
+<!-- ==========================================================
+     DISPOSITIVO (objeto, cápsula, prototipo, obra principal)
+     ========================================================== -->
+<section id="dispositivo">
+  <div class="contenedor">
+    <h2>[Nombre del dispositivo]</h2>
+    <p>[Describir qué es, cómo se utiliza y qué experiencia genera en la persona.]</p>
+    <div class="espacio-medio video">Video: registro de uso del dispositivo</div>
+    <p style="margin-top:.5rem;font-size:.8rem;font-style:italic">[Pie de video]</p>
+  </div>
+</section>
+
+<!-- ==========================================================
+     SONIDO
+     En SoundCloud: Compartir → Insertar → copiar el <iframe>
+     y pegarlo en lugar del recuadro punteado.
+     ========================================================== -->
+<section id="sonido">
+  <div class="contenedor">
+    <h2>[Título: paisaje sonoro]</h2>
+    <p>[Explicar cómo se construyó el sonido y qué relación guarda con el proyecto.]</p>
+
+    <div class="rejilla ancha">
+      <div>
+        <h3>1 · [Título de la pista]</h3>
+        <p>[Descripción breve.]</p>
+        <div class="espacio-medio" style="min-height:120px">Reproductor de audio</div>
+      </div>
+      <div>
+        <h3>2 · [Título de la pista]</h3>
+        <p>[Descripción breve.]</p>
+        <div class="espacio-medio" style="min-height:120px">Reproductor de audio</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     ARCHIVO (bitácora del proceso)
+     ========================================================== -->
+<section id="archivo">
+  <div class="contenedor">
+    <h2>Proceso y registro</h2>
+    <p>[Describir la bitácora: qué etapas del trabajo se documentaron.]</p>
+
+    <div class="rejilla ancha">
+      <figure><div class="espacio-medio video">Video o imagen del proceso</div><figcaption>[Qué se está haciendo]</figcaption></figure>
+      <figure><div class="espacio-medio video">Video o imagen del proceso</div><figcaption>[Qué se está haciendo]</figcaption></figure>
+      <figure><div class="espacio-medio video">Video o imagen del proceso</div><figcaption>[Qué se está haciendo]</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     INSTALACIÓN / MUESTRA FINAL
+     ========================================================== -->
+<section id="instalacion">
+  <div class="contenedor">
+    <h2>Muestra final</h2>
+    <p>[Relatar el montaje, el espacio, la fecha y la respuesta del público.]</p>
+
+    <div class="rejilla">
+      <figure><div class="espacio-medio vertical">Foto de la muestra</div><figcaption>[Descripción]</figcaption></figure>
+      <figure><div class="espacio-medio vertical">Foto de la muestra</div><figcaption>[Descripción]</figcaption></figure>
+      <figure><div class="espacio-medio vertical">Foto de la muestra</div><figcaption>[Descripción]</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     EQUIPO
+     Duplicar el bloque “.integrante” por cada persona.
+     ========================================================== -->
+<section id="equipo">
+  <div class="contenedor">
+    <h2>Equipo</h2>
+    <p>[Integrantes y áreas de trabajo.]</p>
+
+    <div class="rejilla">
+      <article class="integrante">
+        <div class="espacio-medio vertical">Foto</div>
+        <h3>[Nombre y apellido]</h3>
+        <p>[Rol: programación, sonido, diseño, etc.]</p>
+        <p>@[usuario]</p>
+      </article>
+      <article class="integrante">
+        <div class="espacio-medio vertical">Foto</div>
+        <h3>[Nombre y apellido]</h3>
+        <p>[Rol]</p>
+        <p>@[usuario]</p>
+      </article>
+      <article class="integrante">
+        <div class="espacio-medio vertical">Foto</div>
+        <h3>[Nombre y apellido]</h3>
+        <p>[Rol]</p>
+        <p>@[usuario]</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     CONTACTO
+     ========================================================== -->
+<section id="contacto">
+  <div class="contenedor">
+    <h2>Contacto</h2>
+    <p>Correo: <a href="mailto:correo@ejemplo.com">correo@ejemplo.com</a></p>
+    <p>
+      <a href="[URL]">Instagram</a> ·
+      <a href="[URL]">SoundCloud</a> ·
+      <a href="[URL]">Tumblr</a>
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>[Nombre del proyecto]</strong> · Proyecto transmedia · © [Año]<br>
+  Facultad de Artes, UNLP · [Materia / Taller] ·
+  <a href="#inicio">Volver al inicio</a>
+</footer>
+
+</body>
+</html>
