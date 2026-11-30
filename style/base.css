@@ -1,8 +1,17 @@
 @font-face {
-    font-family: "Aclonica";
-    src:url('../fonts/Aclonica-Regular.ttf') format('truetype');
+    font-family: "Ahsing";
+    src: url('../fonts/typogama-ahsing.otf') format('opentype');
     font-weight: 400;
     font-style: normal;
+    font-display: block;
+}
+
+@font-face {
+    font-family: "Cagliostro"; 
+    src: url('../fonts/CAGLIOSTRO-REGULAR.TTF') format('truetype');
+    font-weight:normal; 
+    font-style: normal;
+    font-display: swap;
 }
 
 @font-face {
@@ -21,14 +30,6 @@
     font-display: swap;
 }
 
-@font-face {
-    font-family: "CormorantGaramond"; 
-    src: url('../fonts/CormorantGaramond-VariableFont_wght.ttf') format('truetype');
-    font-weight:normal; 
-    font-style: normal;
-    font-display: swap;
-}
-
 /* ===== Fuente Ekangea Ana =====*/
 
 @font-face {
@@ -39,8 +40,8 @@
 }
 
 :root{
-    /* --font-title: 'Aclonica', sans-serif; */
-    --font-body: "CormorantGaramond", sans-serif;
+    --font-title: 'Ahsing', sans-serif;
+    --font-body: "Cagliostro", sans-serif;
     --font-ekangea: "ekangea", sans-serif;
     --color-bg:#1d1d20;
     --color-bg-secondary: #0b0c10;
@@ -205,43 +206,42 @@ body::-webkit-scrollbar-thumb {
 }
 
 .ekangea-title{
-    font-size: 0;
-    /* background-image: linear-gradient(to right, #b365a6e7, #aa628ad7, #6897acd7, #af8f5ed7);
+    font-family: var(--font-title);
+    font-size: 6rem;
+    color: #f5f5f7;
+    background-image: linear-gradient(to right, #b365a6e7, #aa628ad7, #6897acd7, #af8f5ed7);
+    filter: blur(10px);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     color: transparent;
-    background-clip: text; */
+    background-clip: text;
     opacity: 0;
     transform: translateY(10px);
     animation: aparecer 0.7s ease forwards;
     animation-delay: 0.5s;
-    filter: blur(10px);
-}
-
-.svg-titulo {
-    width: 100%;       
-    max-width: 420px;  
-    height: auto;   
-}
-
-.ekangea-title img {
-  width: 420px;
-  height: auto;
-  display: block;
+    font-synthesis: none;
+    font-variant-ligatures: none;
+    font-feature-settings: "liga" 0, "dlig" 0, "calt" 0, "swsh" 0;
+    letter-spacing: 0.02em;
+    line-height: 2;
+    padding:0.5rem;
 }
 
 .subtitle{
     font-family:var(--font-body);
     color: var(--color-font-body);
     font-size: 1rem;
-    font-weight: 300;
-    font-variation-settings: 'wght' 300;
+    font-variation-settings: 'wght' 100;
     font-style: italic;
     opacity: 0;
     transform: translateX(-10px);
     animation: aparecer 0.9s ease forwards;
     animation-delay: 0.7s;
     filter: blur(10px);
+}
+
+.subtitle h2{
+    font-weight: 100;
 }
 
 @keyframes aparecer {
@@ -264,7 +264,6 @@ body::-webkit-scrollbar-thumb {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 1rem;
 }
 
 .section__title{
@@ -281,9 +280,9 @@ body::-webkit-scrollbar-thumb {
     color: var(--color-font-body);
     line-height: 1.5;
     margin: 0;
-    font-size: 1.5rem;
-    font-weight: 300;
-    font-variation-settings: 'wght' 300;
+    font-size: 1.25rem;
+    font-weight: 100;
+    font-variation-settings: 'wght' 100;
     font-style: italic;
 }
 

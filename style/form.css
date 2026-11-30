@@ -30,7 +30,7 @@ button[type="submit"] {
     width: 100%;
     font-family: var(--font-body);
     color: var(--color-font--body);
-    font-size: 1.6rem;
+    font-size: 1.2rem;
     line-height: 1.2;
     padding: 1rem;
     border-radius: 20px;
