@@ -377,10 +377,9 @@ body::-webkit-scrollbar-thumb {
     display: none;
     }  
 
-.ekangea-title img {
-  width: 300px;
-  height: auto;
-  display: block;
+.ekangea-title{
+    font-size: 3.25rem;
+    display: block;
 }
 
 .subtitle{
